@@ -111,6 +111,19 @@
 
   footer { border-top: 1px solid var(--rule); font-family: Inter, sans-serif; font-size: 13.5px; color: var(--muted); }
   footer .inner { max-width: var(--col); margin: 0 auto; padding: 24px; }
+
+  /* more examples */
+  .ex-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 16px; font-family: Inter, sans-serif; font-size: 14px; }
+  .ex-tabs button { font: inherit; border: 1px solid var(--rule); background: #fff; color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .ex-tabs button[aria-selected="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .ex-panel[hidden] { display: none; }
+  .ex-meta { font-family: Inter, sans-serif; font-size: 14px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+  .ex-meta b { color: var(--text); font-weight: 600; }
+  .ex-meta .k3 { color: var(--accent); font-weight: 600; }
+  .ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .ex-grid figure { margin: 0; }
+  .ex-grid figcaption { margin-top: 6px; font-size: 14px; }
+  @media (max-width: 760px) { .ex-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -313,6 +326,40 @@ k^\star = \max \big\{ k : V_\psi(\hat s^{(k)}) \ge V_\psi(\hat s^{(1)}) - \delta
 <div class="col">
 <p>Aggregated over all episodes, the share of 3× decisions is highest late in the episode. On Spatial and Object it jumps from about 35–50% before the grasp to 80–90% once the object is held. The selector speeds up mostly during transport. One honest caveat: it accelerates less before the grasp, but it does not specifically slow down for the chunk that contains the grasp.</p>
 
+<h3>More examples</h3>
+<p>Three more LIBERO-Spatial episodes in the same format. We picked episodes with a clear contrast: fixed 1× succeeds, fixed 3× misses the grasp and runs into the 220-step limit, and our selector grasps inside a 1× chunk and runs at 3× around it. Not every episode looks like this; as noted above, the selector does not always slow down for the grasp chunk.</p>
+</div>
+
+<div class="wide" id="more-examples">
+  <div class="ex-tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="ex-0" data-i="0">Episode 1</button>
+    <button role="tab" aria-selected="false" aria-controls="ex-1" data-i="1">Episode 2</button>
+    <button role="tab" aria-selected="false" aria-controls="ex-2" data-i="2">Episode 3</button>
+  </div>
+  <div class="ex-panel" id="ex-0" role="tabpanel">
+    <div class="ex-meta"><b>Task:</b> “pick up the black bowl from table center and place it on the plate” (initial state 2). Fixed 1× succeeds in 97 steps; fixed 3× misses the grasp and times out at 220. <b>Ours: 57 steps</b> (1.70× faster than 1×), with speeds per chunk <span class="k3">3×</span> · <span>1×</span> · <span>1×<sup>grasp</sup></span> · <span class="k3">3×</span> · <span class="k3">3×</span> · <span class="k3">3×</span> · <span class="k3">3×</span>.</div>
+    <div class="ex-grid">
+      <figure><video src="static/video/more/table_center_init2_motivation_1x_vs_3x.mp4" poster="static/img/posters/table_center_init2_motivation_1x_vs_3x.jpg" muted loop playsinline controls preload="metadata"></video><figcaption>Fixed 1× (left) vs. fixed 3× (right)</figcaption></figure>
+      <figure><video src="static/video/more/table_center_init2_ours_k_overlay.mp4" poster="static/img/posters/table_center_init2_ours_k_overlay.jpg" muted loop playsinline controls preload="metadata"></video><figcaption>Ours, with the chosen speed and a timeline of all choices</figcaption></figure>
+    </div>
+  </div>
+  <div class="ex-panel" id="ex-1" role="tabpanel" hidden>
+    <div class="ex-meta"><b>Task:</b> “pick up the black bowl from table center and place it on the plate” (initial state 0). Fixed 1× succeeds in 105 steps; fixed 3× misses the grasp and times out at 220. <b>Ours: 69 steps</b> (1.52× faster than 1×), with speeds per chunk <span class="k3">3×</span> · <span>1×</span> · <span>1×<sup>grasp</sup></span> · <span>1×</span> · <span class="k3">3×</span> · <span class="k3">3×</span> · <span class="k3">3×</span>.</div>
+    <div class="ex-grid">
+      <figure><video src="static/video/more/table_center_init0_motivation_1x_vs_3x.mp4" poster="static/img/posters/table_center_init0_motivation_1x_vs_3x.jpg" muted loop playsinline controls preload="metadata"></video><figcaption>Fixed 1× (left) vs. fixed 3× (right)</figcaption></figure>
+      <figure><video src="static/video/more/table_center_init0_ours_k_overlay.mp4" poster="static/img/posters/table_center_init0_ours_k_overlay.jpg" muted loop playsinline controls preload="metadata"></video><figcaption>Ours, with the chosen speed and a timeline of all choices</figcaption></figure>
+    </div>
+  </div>
+  <div class="ex-panel" id="ex-2" role="tabpanel" hidden>
+    <div class="ex-meta"><b>Task:</b> “pick up the black bowl next to the ramekin and place it on the plate” (initial state 0). Fixed 1× succeeds in 102 steps; fixed 3× misses the grasp and times out at 220. <b>Ours: 82 steps</b> (1.24× faster than 1×), with speeds per chunk <span class="k3">3×</span> · <span>1×</span> · <span>1×</span> · <span>1×<sup>grasp</sup></span> · <span class="k3">3×</span> · <span>1×</span> · <span class="k3">3×</span>.</div>
+    <div class="ex-grid">
+      <figure><video src="static/video/more/next_to_ramekin_init0_motivation_1x_vs_3x.mp4" poster="static/img/posters/next_to_ramekin_init0_motivation_1x_vs_3x.jpg" muted loop playsinline controls preload="metadata"></video><figcaption>Fixed 1× (left) vs. fixed 3× (right)</figcaption></figure>
+      <figure><video src="static/video/more/next_to_ramekin_init0_ours_k_overlay.mp4" poster="static/img/posters/next_to_ramekin_init0_ours_k_overlay.jpg" muted loop playsinline controls preload="metadata"></video><figcaption>Ours, with the chosen speed and a timeline of all choices</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="col">
 <h3>What each piece contributes</h3>
 </div>
 
@@ -377,5 +424,29 @@ k^\star = \max \big\{ k : V_\psi(\hat s^{(k)}) \ge V_\psi(\hat s^{(1)}) - \delta
   Nayoung Oh, Junhyeong Bang, and Seungyong Lee · AI611 course project, 2026 · <a href="https://github.com/ryan-seungyong-lee/ai611-faster-than-demo">Source on GitHub</a>
 </div></footer>
 
+<script>
+(function () {
+  var root = document.getElementById('more-examples');
+  if (!root) return;
+  var tabs = root.querySelectorAll('[role="tab"]');
+  var panels = root.querySelectorAll('.ex-panel');
+  var visible = false;
+  function vids(p) { return p.querySelectorAll('video'); }
+  function play(p) { vids(p).forEach(function (v) { v.currentTime = 0; v.play().catch(function () {}); }); }
+  function pause(p) { vids(p).forEach(function (v) { v.pause(); }); }
+  function show(i) {
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    panels.forEach(function (p, j) { if (j === i) { p.hidden = false; if (visible) play(p); } else { p.hidden = true; pause(p); } });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.i); }); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      var cur = root.querySelector('.ex-panel:not([hidden])');
+      if (visible) play(cur); else pause(cur);
+    }, { threshold: 0.25 }).observe(root);
+  }
+})();
+</script>
 </body>
 </html>
